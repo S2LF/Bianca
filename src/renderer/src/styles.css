@@ -1,0 +1,71 @@
+:root { color-scheme: dark; --bg: #1a161d; --side: #221c27; --card: #2a2330; --up: #3b3143; --line: #5a4d63; --ink: #f4eef5; --mute: #c4b9cb; --soft: #a597ad; --coral: #ff8370; --dark: #2a0f0b; --sky: #8fc9e8; --well: #0f0c11 }
+* { box-sizing: border-box; min-width: 0 }
+html, body, #root { height: 100%; margin: 0 }
+body { background: var(--bg); color: var(--ink); font: 15px/1.45 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; user-select: none }
+h1, h2 { margin: 0; line-height: 1.1 } h1 { font-size: 32px } h2 { font-size: 22px } p { margin: 0 }
+button, select, input { font: inherit; color: inherit; background: #2f2736; border: 1px solid var(--line); border-radius: 10px; min-height: 40px; padding: 0 14px }
+button { cursor: pointer; font-weight: 600 } button:hover:not(:disabled) { background: var(--up) } button:disabled { opacity: .5; cursor: default }
+button[aria-pressed=true] { background: var(--ink); color: var(--bg) }
+button.main, button.main:hover:not(:disabled) { background: var(--coral); border-color: var(--coral); color: var(--dark); font-weight: 700 }
+.pill { border-radius: 20px } .icon { padding: 0; width: 40px; flex: none }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px }
+input { user-select: text; cursor: text }
+.mute { color: var(--mute) } .blue { color: var(--sky); font-size: 14px } .grow { flex: 1 }
+.title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+
+.app { height: 100%; display: grid; grid-template-columns: 196px minmax(0, 1fr) 310px }
+.side { background: var(--side); padding: 22px 14px; display: flex; flex-direction: column; gap: 22px; overflow: auto }
+.brand { font-size: 26px; padding: 0 12px; line-height: 1 }
+nav { display: grid; gap: 6px } nav button { border: 0; background: transparent; text-align: left; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; min-height: 44px }
+nav [aria-current], nav [aria-current]:hover:not(:disabled) { background: var(--coral); color: var(--dark) } nav small { font-weight: 400 }
+.status { margin-top: auto; display: grid; gap: 8px; font-size: 14px }
+.device, details { background: #2f2736; border-radius: 10px; padding: 11px 12px } .device span { display: block; color: var(--mute) }
+.device strong::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--line); margin-right: 8px } .device.ok strong::before { background: var(--sky) }
+summary { cursor: pointer; font-weight: 600 } details p { margin-top: 10px; color: var(--mute); line-height: 1.6 } details b { color: var(--ink) } details label { display: grid; gap: 4px; margin-top: 10px } details .check { display: flex; align-items: center; gap: 8px; cursor: pointer } .check input { min-height: 0; width: 18px; height: 18px; accent-color: var(--coral) }
+
+main { padding: 22px 24px; overflow: auto; display: flex; flex-direction: column; gap: 18px }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px } header h1 { margin-right: auto }
+header label { display: grid; gap: 3px; font-size: 14px; color: var(--mute) } header select { color: var(--ink); font-size: 15px; max-width: 180px }
+.tempo > div { display: flex; border: 1px solid var(--line); border-radius: 10px; background: #2f2736; margin-top: 3px } .tempo button, .tempo input { border: 0; background: transparent; min-height: 38px } .tempo input { width: 52px; padding: 0; text-align: center; font-weight: 600 }
+.harmony { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center }
+.now { flex: 1 1 200px; min-height: 104px } .now strong { display: block; font-size: 54px; line-height: 1.1; white-space: nowrap } .now span { color: var(--mute) }
+.chords { flex: 3 1 420px } .chord-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; margin-top: 8px }
+.chord-row button { min-height: 62px; padding: 4px 2px; border: 2px solid transparent; line-height: 1.25 } .chord-row b { display: block; font-size: 18px } .chord-row small { font-weight: 400; font-size: 13px; white-space: nowrap }
+.chord-row .next { border-color: var(--sky) } .chord-row .on, .chord-row .on:hover:not(:disabled) { background: var(--coral); color: var(--dark) }
+
+.piano-wrap, .steps-wrap { overflow-x: auto; background: var(--well); border-radius: 14px; padding: 12px }
+.piano-wrap { flex: 1 0 250px; display: flex }
+.piano { position: relative; display: flex; gap: 3px; flex: 1; min-width: 600px; touch-action: none }
+.piano button { padding: 0 0 10px; border: 0; border-radius: 0 0 8px 8px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 7px; line-height: 1.2 }
+.piano .white { flex: 1; background: #f6f1f6; color: var(--bg); height: auto } .piano .white.out { background: #c2b8c7 } .piano .white.on, .piano .white.on:hover { background: #ffb3a6 }
+.piano .white:hover:not(.on) { background: #fff } .piano small { display: block; text-align: center; font-weight: 500; color: #5b4d63; font-size: 14px }
+.piano .black { position: absolute; top: 0; width: 4.4%; height: 60%; background: #1f1a23; border-radius: 0 0 6px 6px } .piano .black:hover:not(.on) { background: #332a39 } .piano .black.on, .piano .black.on:hover { background: #c04634 }
+.piano i { width: 12px; height: 12px; border-radius: 50%; background: #2f86b5 } .piano .black i { background: var(--sky) } .piano .tonic i { background: #d9402b } .piano .black.tonic i { background: var(--coral) } .piano .out i { visibility: hidden }
+
+.drums { display: grid; gap: 14px } .steps { --step: -1; position: relative; min-width: 640px; display: grid; gap: 7px }
+.line { display: grid; grid-template-columns: 116px repeat(16, minmax(0, 1fr)); gap: 5px } .line .name { background: transparent; border: 0; text-align: left; padding: 0 4px; font-size: 14px }
+.step { min-height: 48px; padding: 0; border: 0; border-radius: 7px; background: #3b3143 } .step.alt { background: #2a2330 } .step.on, .step.on:hover:not(:disabled) { background: var(--coral) }
+.head { display: none; position: absolute; pointer-events: none; z-index: 1; top: 0; bottom: 0; border: 2px solid var(--ink); border-radius: 8px; width: calc((100% - 116px - 80px) / 16); left: calc(121px + var(--step) * ((100% - 116px - 80px) / 16 + 5px)) } .playing .head { display: block }
+
+.capture { background: var(--card); border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px } .capture p { min-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .capture b { font-size: 16px }
+.roll { position: relative; height: 44px; border-radius: 7px; background: var(--bg); overflow: hidden } .lane { position: absolute; inset: 7px 0 11px } .lane span { position: absolute; height: 4px; border-radius: 2px; background: var(--sky) }
+.beat { position: absolute; top: 0; bottom: 0; border-left: 1px solid #ffffff14; font-style: normal } .beat.bar-line { border-left-color: #ffffff38 } .beat.bar-line:first-child { border-left-color: transparent }
+.sweep { position: absolute; top: 0; bottom: 0; left: -3px; width: 2px; background: var(--ink); animation: sweep linear both } @keyframes sweep { to { left: 100% } }
+.live { display: block; width: 100%; height: 176px; border-radius: 7px; background: var(--bg) }
+.dots { display: flex; gap: 6px; margin-right: 4px } .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--up) } .dots .lit { background: var(--sky) } .dots .lit:first-child { background: var(--coral) }
+
+.library { background: var(--side); padding: 22px 16px 0; display: flex; flex-direction: column; gap: 12px; min-height: 0 }
+.filters { display: flex; flex-wrap: wrap; gap: 6px } .filters button { padding: 0 11px; min-height: 36px; font-size: 14px }
+.list { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 18px } .empty { color: var(--mute); padding: 10px 2px }
+article { background: #2f2736; border-radius: 12px; padding: 12px; display: grid; gap: 8px } article .top, article .meta, article .actions { display: flex; align-items: center; gap: 6px } article .meta { justify-content: space-between; font-size: 14px }
+article button:not(.main) { background: #43384b; border: 0; min-height: 38px } article .icon { width: 38px; font-size: 14px } article button[aria-pressed=true] { background: #43384b; color: var(--coral) } article .top .icon { font-size: 18px }
+.rename { flex: 1; border-color: transparent; background: transparent; font-weight: 600; font-size: 16px; padding: 0 6px; min-height: 36px } .rename:hover { border-color: var(--line) }
+.meta .mute { line-height: 1.3 } .meta select { flex: none; min-height: 34px; padding: 0 4px; font-size: 14px } .drag { flex: 1; cursor: grab; padding: 0 6px; font-size: 14px; white-space: nowrap }
+article .loop { font-size: 18px } article .loop[aria-pressed=true], article .loop[aria-pressed=true]:hover { background: var(--sky); color: var(--bg) }
+.sounds { display: flex; flex-wrap: wrap; gap: 6px } .sounds span { flex-basis: 100%; font-size: 14px } .sounds button { cursor: grab; padding: 0 10px; font-size: 14px }
+.stack { margin: 0 -16px; padding: 12px 16px 16px; background: var(--up); display: grid; gap: 6px } .stack .actions { display: flex; gap: 6px } .stack p { font-size: 14px }
+dialog { border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); padding: 26px 28px; width: min(600px, 92vw); line-height: 1.5; font-size: 16px } dialog::backdrop { background: #000a } dialog ol { padding-left: 22px; display: grid; gap: 12px; margin: 16px 0 } dialog p { margin-top: 8px } .error { display: block; color: #ffb3a6; margin-top: 6px } .status > button { background: #2f2736 }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(680px, 90vw); display: flex; align-items: center; gap: 10px; background: var(--ink); color: var(--bg); border-radius: 12px; padding: 8px 8px 8px 18px; box-shadow: 0 8px 30px #0008; user-select: text } .toast button { background: #ddd2e0; border: 0 } .toast span { overflow-wrap: anywhere }
+@media (max-width: 1100px) { .app { grid-template-columns: 172px minmax(0, 1fr) 280px } .side, main { padding-inline: 12px } }
+@media (max-width: 960px) { .app { grid-template-columns: 172px minmax(0, 1fr); overflow: auto; height: auto; min-height: 100% } .library { grid-column: 1 / -1; min-height: 420px } .list { overflow: visible } }
