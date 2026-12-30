@@ -39,5 +39,7 @@ export interface Api {
   dragMidi(ideas: Idea[], bpm: number): void
   flStatus(): Promise<FlScript>
   flInstall(): Promise<FlScript>
+  /** Écrit les notes dans le script du Piano roll. */
+  flPiano(idea: Idea): Promise<FlScript>
   relaunch(): void
 }

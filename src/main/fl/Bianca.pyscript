@@ -1,0 +1,26 @@
+"""Bianca
+Pose dans le Piano roll la derniere idee envoyee depuis l'app Bianca.
+Ce fichier est reecrit a chaque envoi : inutile de le modifier.
+"""
+import flpianoroll as flp
+
+# (hauteur, debut et duree en temps, force de 0 a 1)
+NOTES = []
+
+ppq = flp.score.PPQ
+# Relancer le script ne double rien : une note deja en place est laissee telle quelle.
+present = set()
+for i in range(flp.score.noteCount):
+    n = flp.score.getNote(i)
+    present.add((n.number, n.time))
+
+for number, start, length, velocity in NOTES:
+    time = int(round(start * ppq))
+    if (number, time) in present:
+        continue
+    note = flp.Note()
+    note.number = number
+    note.time = time
+    note.length = max(1, int(round(length * ppq)))
+    note.velocity = velocity
+    flp.score.addNote(note)

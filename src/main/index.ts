@@ -6,6 +6,7 @@ import { APP_NAME, DATA_DIR } from '../shared/app.ts'
 import { toMidi } from '../shared/midi-file.ts'
 import type { Idea, Settings } from '../shared/types.ts'
 import { FlStudio } from './fl-studio.ts'
+import flPianoScript from './fl/Bianca.pyscript?raw'
 import flScript from './fl/device_Bianca.py?raw'
 import { Store } from './store.ts'
 import iconUrl from '../../build/icon.png?inline'
@@ -67,8 +68,9 @@ else {
       await writeFile(file, toMidi(ideas, bpm))
       e.sender.startDrag({ file, icon: icon.resize({ width: 48 }) })
     })
-    const fl = new FlStudio(process.env.BIANCA_DOCUMENTS || app.getPath('documents'), flScript)
+    const fl = new FlStudio(process.env.BIANCA_DOCUMENTS || app.getPath('documents'), flScript, flPianoScript)
     ipcMain.handle('fl:install', () => fl.install())
+    ipcMain.handle('fl:piano', (_e, idea: Idea) => fl.preparePiano(idea))
     ipcMain.handle('fl:status', () => fl.status())
     ipcMain.on('relaunch', () => { void store.idle().then(() => { app.relaunch(); app.quit() }) })
     createWindow()

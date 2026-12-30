@@ -1,4 +1,4 @@
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { expect, test } from './fixtures.ts'
 
@@ -19,4 +19,9 @@ test('relier FL Studio, puis envoyer une batterie par MIDI', async ({ b }) => {
   const p = (await sent())[1]
   expect([p.bpm, p.rows.Kick, p.rows.Charley]).toEqual([90, 'x.........x.....', 'x.x.x.x.x.x.x.x.'])
   await expect(b.page.locator('.device')).toContainText('Minilab3 MIDI')
+  // Un accord : les notes vont dans le script du Piano roll, et FL est prié de l'ouvrir.
+  await b.chord([57, 60, 64]); await b.button('Garder cette idée').click()
+  await b.button('Envoyer au Piano roll').click(); await expect(b.page.getByText('Prêt : fais Ctrl+Alt+Y')).toBeVisible()
+  expect((await sent())[2]).toEqual({ piano: true, bpm: 90 })
+  expect(await readFile(join(b.dir, 'Documents', 'Image-Line', 'FL Studio', 'Settings', 'Piano roll scripts', 'Bianca.pyscript'), 'utf8')).toMatch(/\(57, 0, .*\n.*\(60, .*\n.*\(64, /)
 })

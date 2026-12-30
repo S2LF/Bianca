@@ -14,3 +14,10 @@ export const flPattern = (idea: Idea): number[] => message({
   name: idea.name, bpm: idea.bpm,
   rows: Object.fromEntries((idea.grid ?? []).flatMap((r, i) => (r.some(Boolean) && DRUMS[i] ? [[DRUMS[i].name, r.map((on) => (on ? 'x' : '.')).join('')]] : [])))
 })
+/** Demande à FL d'ouvrir le Piano roll du canal choisi. */
+export const flOpenPiano = (idea: Idea): number[] => message({ piano: true, bpm: idea.bpm })
+/** Notes pour le script du Piano roll : hauteur, début et durée en temps, force de 0 à 1. */
+export function pianoNotes(idea: Idea): [number, number, number, number][] {
+  const beat = 60_000 / idea.bpm, r = (x: number): number => Math.round(x * 10_000) / 10_000
+  return idea.notes.map((x) => [x.n, r(x.t / beat), r(x.d / beat), r(x.v / 127)])
+}

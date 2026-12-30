@@ -8,6 +8,7 @@ const api: Api = {
   exportMidi: (ideas, bpm) => ipcRenderer.invoke('midi:export', ideas, bpm),
   dragMidi: (ideas, bpm) => ipcRenderer.send('midi:drag', ideas, bpm),
   flInstall: () => ipcRenderer.invoke('fl:install'),
+  flPiano: (idea) => ipcRenderer.invoke('fl:piano', idea),
   flStatus: () => ipcRenderer.invoke('fl:status'),
   relaunch: () => ipcRenderer.send('relaunch')
 }

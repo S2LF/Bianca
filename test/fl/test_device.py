@@ -12,9 +12,11 @@ class FakeFL:
         m("channels", channelCount=lambda g=False: len(names), getChannelName=lambda i, g=False: names[i], isChannelSelected=lambda i, g=False: i in self.selected,
           getGridBit=lambda i, s, g=False: self.grid.get((self.pattern, i, s), False), setGridBit=self.set)
         m("general", saveUndo=self.save)
-        m("midi", UF_PR=2)
+        m("midi", UF_PR=2, widPianoRoll=3)
         m("patterns", patternNumber=lambda: self.pattern)
-        m("ui", setHintMsg=self.hints.append)
+        self.windows, self.channel = [], 0
+        m("ui", setHintMsg=self.hints.append, showWindow=self.windows.append)
+        sys.modules["channels"].selectedChannel = lambda none=False, offset=0, g=False: self.channel
 
     def set(self, i, s, v, g=False):
         if i not in self.locked:
@@ -101,6 +103,16 @@ class Test(unittest.TestCase):
         self.send({"Kick": self.KICK})
         dev.OnRefresh(0)
         self.assertEqual([fl.row(0), fl.row(1)], ["." * 16, self.KICK])
+
+    def test_ouvre_le_piano_roll_du_canal_choisi(self):
+        fl, dev = self.start(["808 Kick", "FLEX"])
+        ask = [0xF0, 0x7D, 0x42, 0x49] + [ord(c) for c in '{"piano": true, "bpm": 90}'] + [0xF7]
+        fl.channel = 1
+        self.raw(ask)
+        self.assertEqual(fl.windows, [3]); self.assertIn("notes pretes pour FLEX", fl.hints[-1])
+        fl.channel = -1
+        self.raw(ask)
+        self.assertEqual(fl.windows, [3]); self.assertIn("choisis d'abord un canal", fl.hints[-1])
 
     def test_message_abime_puis_correct(self):
         fl, dev = self.start(["Kick"])

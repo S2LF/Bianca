@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { APP_NAME } from '../../shared/app.ts'
 import { DRUMS, emptyGrid } from '../../shared/drums.ts'
-import { flPattern } from '../../shared/fl.ts'
+import { flOpenPiano, flPattern } from '../../shared/fl.ts'
 import type { Idea, Loaded, Note } from '../../shared/types.ts'
 import { engine } from './audio.ts'
 import { Capture, guessKind } from './capture.ts'
@@ -186,8 +186,10 @@ export function App({ data }: { data: Loaded }) {
   const openGrid = (g: boolean[][], t: number): void => { swapGrid(g.map((r) => [...r]), 'Grille remplacée.'); if (!metro && !loops.length) setBpm(t) }
   const toFl = async (i: Idea): Promise<void> => {
     try {
-      if ((await window.bianca.flStatus()) !== 'ok' || !(await sendToFl(flPattern(i)))) return setFlSetup(true)
-      say('Envoyé dans le pattern choisi dans FL. S’il contient déjà de la batterie, choisis-en un vide et renvoie.')
+      const ready = await (i.grid ? window.bianca.flStatus() : window.bianca.flPiano(i))
+      if (ready !== 'ok' || !(await sendToFl(i.grid ? flPattern(i) : flOpenPiano(i)))) return setFlSetup(true)
+      say(i.grid ? 'Envoyé dans le pattern choisi dans FL. S’il contient déjà de la batterie, choisis-en un vide et renvoie.'
+        : 'Prêt : fais Ctrl+Alt+Y dans le Piano roll de FL. La première fois après l’ouverture de FL, lance plutôt « Bianca » dans le menu des scripts du Piano roll.')
     } catch (e) { say('Envoi impossible : ' + (e as Error).message) }
   }
   const remove = (i: Idea): void => {

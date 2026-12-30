@@ -23,12 +23,13 @@ export function FlSetup({ close }: { close(): void }) {
   return (
     <dialog ref={ref} onClose={close} aria-labelledby="fl-title">
       <h2 id="fl-title">Relier Bianca à FL Studio</h2>
-      <p>À faire une seule fois. Ensuite, un clic coche les pas de batterie dans ton pattern.</p>
+      <p>À faire une seule fois. Ensuite, un clic coche ta batterie dans le pattern, et tes accords ou mélodies n’attendent plus qu’un raccourci dans le Piano roll.</p>
       <ol>
         <li><b>Le script.</b> {script === 'ok' ? <span className="blue">Installé et à jour ✓</span> : <button type="button" className="main" onClick={install}>Installer le script</button>}</li>
         <li><b>Le câble virtuel.</b> {port ? <span className="blue">Port « {FL_PORT} » trouvé ✓</span> : <>Installe loopMIDI, ouvre-le, écris <b>{FL_PORT}</b> dans « New port-name », puis clique sur <b>+</b>. <button type="button" onClick={() => window.open('https://www.tobias-erichsen.de/software/loopmidi.html')}>Page de loopMIDI</button></>}</li>
         <li><b>Dans FL,</b> Options puis MIDI Settings : clique sur <b>Update MIDI scripts</b>, puis <b>Refresh device list</b>. Dans <b>Input</b>, choisis la ligne <b>{FL_PORT}</b>, allume <b>Enable</b> et règle <b>Controller type</b> sur <b>Bianca</b>.</li>
         <li><b>Essai.</b> <button type="button" onClick={ping} disabled={!port}>Tester le lien</button></li>
+        <li><b>Pour le piano,</b> une fois par ouverture de FL : dans le Piano roll, lance <b>Bianca</b> depuis le menu des scripts. Ensuite, <b>Ctrl+Alt+Y</b> suffit.</li>
       </ol>
       {note && <p role="status">{note}</p>}
       <p className="mute">Tes canaux sont reconnus à leur nom : kick, snare, clap, hat, open hat, conga.</p>

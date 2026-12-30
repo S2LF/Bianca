@@ -47,7 +47,7 @@ export function Library({ ideas, playing, play, change, remove, exportMidi, load
               <button type="button" className="drag" draggable title={i.grid ? 'À déposer sur un canal FPC : chaque son tombe sur son pad. Clic : enregistrer le .mid' : 'À déposer sur un canal ou dans le Piano roll. Clic : enregistrer le .mid'} onDragStart={(e) => { e.preventDefault(); window.bianca.dragMidi([i], i.bpm) }} onClick={() => exportMidi(i)}>{i.grid ? 'Kit vers FPC' : 'Piano vers FL'}</button>
                             <button type="button" className="icon" aria-label="Supprimer" onClick={() => remove(i)}>✕</button>
             </div>
-            {i.grid && <button type="button" className="main" title="Coche les pas dans le pattern en cours, sur tes canaux" onClick={() => toFl(i)}>Remplir le pattern FL</button>}
+            <button type="button" className="main" title={i.grid ? 'Coche les pas dans le pattern en cours, sur tes canaux' : 'Prépare les notes pour le Piano roll du canal choisi dans FL'} onClick={() => toFl(i)}>{i.grid ? 'Remplir le pattern FL' : 'Envoyer au Piano roll'}</button>
             {i.grid && <div className="sounds"><span className="mute">Ou glisse un son sur son canal</span>
               {DRUMS.map((d, k) => i.grid![k].some(Boolean) && <button key={d.name} type="button" draggable title={`À déposer sur ton canal ${d.name}. Notes sur Do5.`} onDragStart={(e) => { e.preventDefault(); window.bianca.dragMidi([soundOnly(i, k)], i.bpm) }} onClick={() => exportMidi(soundOnly(i, k))}>{d.name}</button>)}</div>}
           </article>

@@ -41,7 +41,7 @@ La carte des contrôles est dans `src/renderer/src/minilab.ts`.
 
 ## Lien avec FL Studio
 
-« Remplir le pattern FL » coche les pas d'une batterie dans le pattern en cours, sur les canaux reconnus à leur nom. Il n'écrit jamais sur une batterie existante. Le bouton « Relier FL Studio » guide la mise en place : un petit script dans les réglages de FL, et un port virtuel [loopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html) nommé `Bianca`.
+« Remplir le pattern FL » coche les pas d'une batterie dans le pattern en cours, sur les canaux reconnus à leur nom. Il n'écrit jamais sur une batterie existante. « Envoyer au Piano roll » prépare les accords et mélodies : FL ouvre le Piano roll du canal choisi, et Ctrl+Alt+Y pose les notes. Le bouton « Relier FL Studio » guide la mise en place : un petit script dans les réglages de FL, et un port virtuel [loopMIDI](https://www.tobias-erichsen.de/software/loopmidi.html) nommé `Bianca`.
 
 ## Où sont mes idées ?
 

@@ -102,6 +102,16 @@ def fill(data):
     return True
 
 
+def open_piano(data):
+    """Les notes sont deja dans le script Bianca du Piano roll : FL ne laisse que lui les ecrire."""
+    i = channels.selectedChannel(True)
+    if i < 0:
+        say("choisis d'abord un canal, puis renvoie.")
+        return
+    ui.showWindow(midi.widPianoRoll)
+    say("notes pretes pour " + channels.getChannelName(i) + ", prevues a " + str(data.get("bpm", "?")) + " BPM. Fais Ctrl+Alt+Y dans le Piano roll.")
+
+
 def attempt():
     global pending, busy
     if busy or not pending:  # remplir le pattern rappelle OnRefresh
@@ -133,6 +143,12 @@ def OnSysEx(event):
     event.handled = True
     if data.get("ping"):
         say("lien actif, tout est pret.")
+        return
+    if data.get("piano"):
+        try:
+            open_piano(data)
+        except Exception as e:
+            say("erreur " + repr(e))
         return
     pending, warned = data, None
     attempt()
